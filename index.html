@@ -3,207 +3,318 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kasane - ミニマリスト習慣トラッカー</title>
+  <title>kasane - 楽器練習トラッカー</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
-  <!-- Material Icons -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="image/favicon-192.png">
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
+
+  <!-- Google Fonts: serif headlines + body sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #FAFAF7;
-      --card: #FFFFFF;
-      --line: #ECEDEA;
-      --text: #1F2937;
-      --muted: #667085;
-      --teal: #2FA397;
-      --teal-weak: #E9FBF8;
-      --coral: #FFB86B;
-      --shadow: 0 8px 24px rgba(16, 24, 40, 0.1);
-      --radius-lg: 16px;
+      --cream:        #F5F0E8;
+      --cream-soft:   #FAF6ED;
+      --card:         #FFFFFF;
+      --emerald:      #1F4F4A;
+      --emerald-deep: #143936;
+      --emerald-soft: rgba(31, 79, 74, 0.08);
+      --gold:         #B89968;
+      --gold-light:   #D4B988;
+      --text:         #2C2925;
+      --muted:        #7A7368;
+      --line:         #E8E0D2;
+      --shadow-sm:    0 4px 16px rgba(60, 50, 35, 0.08);
+      --shadow-md:    0 12px 32px rgba(60, 50, 35, 0.10);
+      --shadow-lg:    0 24px 48px rgba(60, 50, 35, 0.14);
+      --radius-lg:    20px;
+      --radius-md:    14px;
     }
 
     /* Base */
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--cream);
       color: var(--text);
-      font-family: "Noto Sans JP","Inter",sans-serif;
+      font-family: "Noto Sans JP", "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
     img { max-width: 100%; display: block; }
 
     /* Header */
-    header { padding: 28px 0 12px; }
+    header { padding: 32px 0 12px; }
     .app-title {
       display: flex; align-items: center; gap: 12px;
-      font-size: 22px; font-weight: 700;
-      font-family: "Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+      font-size: 22px; font-weight: 600;
+      font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
     }
-    .app-title img { width: 28px; height: 28px; border-radius: 8px; }
+    .app-title img { width: 32px; height: 32px; border-radius: 8px; }
+
+    /* Eyebrow / dividers */
+    .eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin: 0 auto 24px;
+    }
+    .ornament::before, .ornament::after {
+      content: ""; flex: 0 0 56px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .ornament .diamond {
+      color: var(--gold); font-size: 10px; opacity: 0.8;
+    }
 
     /* Hero */
     .hero {
       text-align: center;
-      padding: 72px 0 88px;
+      padding: 64px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
       background:
-        radial-gradient(900px 400px at 70% 0%, #EAF8F5 0%, rgba(234,248,245,0) 70%),
-        radial-gradient(800px 300px at 20% 20%, #FFF3E6 0%, rgba(255,243,230,0) 65%);
+        radial-gradient(900px 360px at 75% 0%, rgba(184,153,104,0.10), transparent 70%),
+        radial-gradient(800px 320px at 15% 30%, rgba(31,79,74,0.06), transparent 70%);
+      pointer-events: none;
     }
-    .hero h1{
-      font-size: clamp(32px, 6vw, 52px);
-      line-height: 1.2; margin: 0;
-      font-family: "Zen Kaku Gothic New","Noto Sans JP",sans-serif;
-      font-weight: 700;
-    }
-    .hero p{
-      font-size: 17px; color: var(--muted);
-      line-height: 1.9; max-width: 700px; margin: 22px auto 0;
-    }
-
-    /* 画像＋CTA */
-    .hero-figure{
-      display: flex; flex-direction: column; align-items: center;
-      gap: 18px; margin-top: 44px;
-    }
-    .hero-image{
-      width: 100%; max-width: 560px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-    .cta-text{
-      margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.7;
-    }
-
-    .cta-row{
-      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-      margin-top: 6px;
-    }
-    .store-button{
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 14px 20px; border-radius: 12px; text-decoration: none;
-      font-weight: 700; box-shadow: 0 10px 24px rgba(47,163,151,.25);
-      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
-      color:#fff;
-    }
-    .store-button:hover{ transform: translateY(-1px); }
-    .store-button svg{ width: 18px; height: 18px; }
-
-    .store-button.ios{
-      background: linear-gradient(180deg, var(--teal) 0%, #268B80 100%);
-    }
-    .store-button.google{
-      background: #1F2937; box-shadow: 0 10px 24px rgba(17,24,39,.2);
-    }
-    .cta-note{
-      margin-top: 10px; font-size: 13px; color: var(--muted); text-align: center;
-    }
-    .cta-note a{ color: var(--teal); word-break: break-all; }
-    .cta-text a{
+    .hero > * { position: relative; }
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 54px);
+      line-height: 1.4;
+      margin: 0;
+      font-family: "Noto Serif JP", "Cormorant Garamond", serif;
+      font-weight: 600;
       color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      transition: color .2s ease;
+      letter-spacing: 0.015em;
     }
-    .cta-text a:hover{
-      color: var(--teal);
+    html[lang="en"] .hero h1 {
+      font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 2;
+      max-width: 640px;
+      margin: 30px auto 0;
     }
 
-    /* QRコード */
-    .qr-code-section{
-      margin-top: 32px;
-      text-align: center;
+    /* Hero figure */
+    .hero-figure {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 26px; margin-top: 56px;
     }
-    .qr-text{
-      font-size: 14px;
+    .hero-image {
+      width: 100%; max-width: 540px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+    }
+
+    /* CTA */
+    .cta-row {
+      display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+      margin-top: 14px;
+    }
+    .store-button {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 16px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform .2s ease, box-shadow .2s ease;
+      color: #fff;
+    }
+    .store-button:hover { transform: translateY(-2px); }
+    .store-button svg { width: 18px; height: 18px; }
+    .store-button.ios {
+      background: var(--emerald);
+      box-shadow: 0 10px 24px rgba(31, 79, 74, 0.24);
+    }
+    .store-button.ios:hover {
+      box-shadow: 0 14px 28px rgba(31, 79, 74, 0.30);
+      background: var(--emerald-deep);
+    }
+    .store-button.google {
+      background: var(--text);
+      box-shadow: 0 10px 24px rgba(44, 41, 37, 0.20);
+    }
+    .store-button.google:hover {
+      box-shadow: 0 14px 28px rgba(44, 41, 37, 0.28);
+    }
+
+    /* QR */
+    .qr-code-section { margin-top: 32px; text-align: center; }
+    .qr-text {
+      font-size: 12px;
       color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       margin-bottom: 16px;
+      font-family: "Cormorant Garamond", serif;
     }
-    .qr-code{
-      width: 200px;
-      height: 200px;
+    .qr-code {
+      width: 180px; height: 180px;
       margin: 0 auto;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
       background: var(--card);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
     /* Features */
-    .features{
-      background: var(--card);
+    .features {
+      background: var(--cream-soft);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 90px 0;
+      padding: 110px 0;
     }
-    .features h2{
-      text-align: center;
-      font-size: clamp(26px, 4vw, 36px);
-      margin-bottom: 54px;
-      font-family: "Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+    .section-head { text-align: center; margin-bottom: 64px; }
+    .section-head h2 {
+      font-family: "Noto Serif JP", "Cormorant Garamond", serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      margin: 12px 0 0;
+      color: var(--text);
+      line-height: 1.4;
     }
-    .feature-grid{
-      display: grid;
-      grid-template-columns: repeat(2, minmax(220px, 1fr)); /* 常に2列 */
-      gap: 32px; text-align: center; align-items: stretch;
+    html[lang="en"] .section-head h2 {
+      font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+      font-weight: 500;
     }
-    @media (max-width: 600px){
-      .feature-grid{ grid-template-columns: 1fr; }
+    .section-head .script {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 18px;
+      margin-top: 12px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
     }
-    .feature-item{
-      background: var(--card); border:1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 26px 20px;
-      box-shadow: var(--shadow);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .feature-item:hover{ transform: translateY(-4px); box-shadow: 0 10px 28px rgba(16,24,40,.15); }
-    .feature-icon{
-      width: 56px; height: 56px; border-radius: 50%;
-      display:flex; align-items:center; justify-content:center;
-      margin: 0 auto 16px; font-size: 28px; color:#fff;
-    }
-    .icon-teal{ background: var(--teal); }
-    .icon-coral{ background: var(--coral); }
-    .icon-yellow{ background: #FACC15; }
-    .icon-blue{ background: #3B82F6; }
-    .material-symbols-outlined{
-      font-variation-settings:'FILL' 0,'wght' 600,'GRAD' 0,'opsz' 48;
-    }
-    .feature-item h3{
-      font-size: 18px; margin: 8px 0 10px; font-weight: 600;
-      font-family: "Zen Kaku Gothic New","Noto Sans JP",sans-serif;
-    }
-    .feature-item p{ font-size: 15px; color: var(--muted); line-height: 1.8; }
 
-    /* Gallery（横一列スクロール） */
-    .gallery{ padding: 100px 0; }
-    .gallery h2{
-      text-align:center; font-size:clamp(26px,4vw,36px);
-      margin-bottom: 48px; font-family: "Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    @media (max-width: 640px){
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+    .feature-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 38px 30px;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease;
+      position: relative;
+    }
+    .feature-item::before {
+      content: ""; position: absolute; left: 28px; top: 0;
+      width: 28px; height: 3px;
+      background: var(--gold);
+      border-radius: 0 0 4px 4px;
+    }
+    .feature-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .feature-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      font-size: 28px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .feature-item h3 {
+      font-family: "Noto Serif JP", "Cormorant Garamond", serif;
+      font-size: 19px;
+      margin: 0 0 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+    html[lang="en"] .feature-item h3 {
+      font-family: "Cormorant Garamond", "Noto Serif JP", serif;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+    }
+    .feature-item p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.95;
+      margin: 0;
+    }
+    .material-symbols-outlined {
+      font-variation-settings:'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 48;
+    }
+
+    /* Gallery */
+    .gallery {
+      padding: 110px 0;
+      background: var(--cream);
     }
     .gallery-grid {
-      display: flex; justify-content: center; gap: 28px;
-      flex-wrap: nowrap; overflow-x: auto; padding-bottom: 12px;
+      display: flex; justify-content: center; gap: 32px;
+      flex-wrap: nowrap; overflow-x: auto; padding: 8px 16px 24px;
     }
-    .screenshot{
+    .screenshot {
       max-width: 280px; flex-shrink: 0;
-      border:1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow);
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: transform .3s ease;
+      /* Frame & shadow are baked into the image itself */
     }
-    .screenshot:hover{ transform: scale(1.02); box-shadow: 0 12px 30px rgba(16,24,40,.16); }
+    .screenshot:hover {
+      transform: scale(1.03) translateY(-4px);
+    }
 
     /* Footer */
-    footer{
-      text-align:center; padding:52px 0; background: var(--card); border-top:1px solid var(--line);
+    footer {
+      text-align: center;
+      padding: 56px 0;
+      background: var(--cream-soft);
+      border-top: 1px solid var(--line);
     }
-    footer a{ color: var(--muted); text-decoration:none; margin:0 14px; font-size:14px; }
-    footer a:hover{ color: var(--teal); }
-    .copyright{ margin-top:20px; color:#98A2B3; font-size:12px; }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin: 0 16px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s ease;
+    }
+    footer a:hover { color: var(--emerald); }
+    .copyright {
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 0.12em;
+    }
   </style>
 </head>
 <body>
@@ -211,49 +322,60 @@
   <script>
     const translations = {
       ja: {
-        title: "Kasane - ミニマリスト習慣トラッカー",
-        heroHeading: "10分が、未来をつくる。",
-        heroDesc: "Kasaneは、10分間の英単語の暗記やピアノ練習、短い散歩など、小さな時間の積み重ねが、どのように意味のある進歩につながるかを視覚化する、ミニマリストの習慣トラッカーです。",
+        title: "kasane - 楽器練習トラッカー",
+        eyebrow: "INSTRUMENT PRACTICE TRACKER",
+        heroHeading: "重ねた時間が、音楽になる。",
+        heroDesc: "Kasaneは、ピアノ・バイオリン・ギター・ドラムなど、毎日の楽器練習を曲ごとに記録するシンプルな練習トラッカー。10分の積み重ねが、確かな上達へと変わります。",
         appStore: "App Storeでダウンロード",
         googlePlay: "Google Play Storeでダウンロード",
-        qrText: "またはQRコードをスキャン",
-        featuresHeading: "日々の小さな努力を、可視化する",
-        feature1Title: "日々のタスクを記録",
-        feature1Desc: "創造的な趣味やマインドフルな習慣など、日々の小さなタスクの時間を簡単に追跡します。",
-        feature2Title: "進捗を美しく可視化",
-        feature2Desc: "努力が積み重なる様子を、日・週・月のシンプルなグラフで確認できます。",
-        feature3Title: "長期的な成長を実感",
-        feature3Desc: "小さな時間の積み上げが、やがて大きな変化へ。継続のモチベーションを支えます。",
-        feature4Title: "マインドフルな習慣",
-        feature4Desc: "音楽・読書・散歩など、心を整えるルーチンに最適。雑念を減らし、集中を保てます。",
-        galleryHeading: "あなたの時間が、積み重なっていく",
+        qrText: "OR SCAN QR",
+        featuresHeading: "練習を、確かな上達に変える",
+        featuresScript: "From minutes to mastery.",
+        feature1Title: "曲ごとに練習を記録",
+        feature1Desc: "Czerny、Sonata、Inventionなど、練習している曲を1タップで時間計測。曲・スケール・基礎練を分けて残せます。",
+        feature2Title: "練習量を美しく可視化",
+        feature2Desc: "日・週・月・累計で、どの曲にどれだけ時間をかけたかが一目で分かります。グラフが続ける力に。",
+        feature3Title: "10分の積み重ねが、上達に",
+        feature3Desc: "短い時間の積み上げが目に見えるから、毎日の練習が苦じゃなくなる。継続のモチベーションを支えます。",
+        feature4Title: "練習に集中できるシンプル設計",
+        feature4Desc: "余計な通知やSNS要素なし。ストップウォッチと記録だけ、純粋に音と向き合えます。",
+        galleryHeading: "今日の練習が、明日の演奏になる。",
+        galleryScript: "Practice today, perform tomorrow.",
         contact: "お問い合わせ",
         privacyPolicy: "プライバシーポリシー",
         termsConditions: "利用規約",
-        copyright: "© 2025 Kasane by 株式会社アイシステムズ"
+        copyright: "© 2025 kasane by 株式会社アイシステムズ"
       },
       en: {
-        title: "Kasane - Minimalist Habit Tracker",
-        heroHeading: "10 minutes shapes your future.",
-        heroDesc: "Kasane is a minimalist habit tracker that visualizes how small moments—like 10 minutes of vocabulary study, piano practice, or a short walk—add up to meaningful progress.",
+        title: "kasane - Instrument Practice Tracker",
+        eyebrow: "INSTRUMENT PRACTICE TRACKER",
+        heroHeading: "Accumulated time becomes music.",
+        heroDesc: "Kasane is a minimalist practice tracker for piano, violin, guitar, drums and any instrument you love. Track time per piece — 10‑minute sessions stack into real progress.",
         appStore: "Download on App Store",
         googlePlay: "Get it on Google Play",
-        qrText: "Or scan the QR code",
-        featuresHeading: "Visualize your daily small efforts",
-        feature1Title: "Track Daily Tasks",
-        feature1Desc: "Easily track time spent on small daily tasks like creative hobbies and mindful habits.",
-        feature2Title: "Beautiful Progress Charts",
-        feature2Desc: "See your efforts accumulate with simple daily, weekly, and monthly graphs.",
-        feature3Title: "Feel Long-term Growth",
-        feature3Desc: "Small time investments lead to big changes. Stay motivated to keep going.",
-        feature4Title: "Mindful Habits",
-        feature4Desc: "Perfect for routines that calm your mind—music, reading, walking. Reduce distractions, stay focused.",
-        galleryHeading: "Watch your time stack up",
+        qrText: "OR SCAN QR",
+        featuresHeading: "Turn practice into real mastery",
+        featuresScript: "From minutes to mastery.",
+        feature1Title: "Track every piece",
+        feature1Desc: "One tap to log time on Czerny, Sonata, Invention — any piece, scale, or technique you practice.",
+        feature2Title: "Beautiful progress charts",
+        feature2Desc: "Daily, weekly, monthly, and lifetime views show exactly where your hours have gone.",
+        feature3Title: "10 minutes builds mastery",
+        feature3Desc: "Short sessions add up. Watch your time stack — and stay motivated to keep going.",
+        feature4Title: "Built for focus",
+        feature4Desc: "No notifications. No social distractions. Just timing and tracking — pure focus on the music.",
+        galleryHeading: "Practice today, perform tomorrow.",
+        galleryScript: "Practice today, perform tomorrow.",
         contact: "Contact",
         privacyPolicy: "Privacy Policy",
         termsConditions: "Terms & Conditions",
-        copyright: "© 2025 Kasane by iSystems Inc."
+        copyright: "© 2025 kasane by iSystems Inc."
       }
+    };
+
+    const heroImagePath = {
+      ja: "image/hero_jp.png",
+      en: "image/hero_en.png"
     };
 
     function setLanguage(lang) {
@@ -264,6 +386,9 @@
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
+      // Swap hero image per language
+      const heroImg = document.querySelector('[data-i18n-img="hero"]');
+      if (heroImg) heroImg.src = heroImagePath[lang] || heroImagePath.en;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -275,46 +400,44 @@
 
   <header class="container">
     <div class="app-title">
-      <img src="app_icon.png" alt="Kasane icon" /> kasane
+      <img src="image/app_icon.png" alt="kasane icon" /> kasane
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <h1 data-i18n="heroHeading">10分が、未来をつくる。</h1>
-        <p data-i18n="heroDesc">Kasaneは、10分間の英単語の暗記やピアノ練習、短い散歩など、小さな時間の積み重ねが、どのように意味のある進歩につながるかを視覚化する、ミニマリストの習慣トラッカーです。</p>
+        <div class="ornament">
+          <span class="diamond">◆</span>
+          <span class="eyebrow" data-i18n="eyebrow">INSTRUMENT PRACTICE TRACKER</span>
+          <span class="diamond">◆</span>
+        </div>
+        <h1 data-i18n="heroHeading">重ねた時間が、音楽になる。</h1>
+        <p data-i18n="heroDesc">Kasaneは、ピアノ・バイオリン・ギター・ドラムなど、毎日の楽器練習を曲ごとに記録するシンプルな練習トラッカー。10分の積み重ねが、確かな上達へと変わります。</p>
 
-        <!-- 画像＋CTA -->
         <div class="hero-figure">
-          <img src="image.png" alt="Kasane hero visual" class="hero-image">
-
-
+          <img src="image/hero_jp.png" alt="kasane hero visual" class="hero-image" data-i18n-img="hero">
 
           <div class="cta-row">
-            <!-- App Store -->
             <a href="https://apps.apple.com/us/app/kasane/id6746704374?platform=iphone"
                class="store-button ios" aria-label="App Storeでダウンロード">
-              <!-- Appleロゴ -->
               <svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
                 <path d="M10.28 8.66c.02 2.12 1.87 2.83 1.89 2.84-.02.06-.3 1.03-.98 2.04-.59.87-1.2 1.74-2.16 1.76-.95.02-1.26-.57-2.35-.57-1.09 0-1.44.55-2.35.59-.94.03-1.66-.94-2.26-1.8-1.23-1.78-2.18-5.03-.91-7.22.63-1.09 1.76-1.79 2.99-1.81.94-.02 1.83.64 2.35.64.52 0 1.63-.79 2.74-.67.47.02 1.8.19 2.65 1.43-.07.04-1.58.91-1.57 2.77zM8.87 1.52c.5-.61.84-1.45.75-2.29-.73.03-1.6.49-2.12 1.1-.47.54-.88 1.42-.77 2.25.82.06 1.64-.44 2.14-1.06z"/>
               </svg>
               <span data-i18n="appStore">App Storeでダウンロード</span>
             </a>
 
-            <!-- Android -->
             <a href="https://play.google.com/store/apps/details?id=co.jp.isystems.task_tracker"
                class="store-button google" aria-label="Google Storeでダウンロード">
               <span data-i18n="googlePlay">Google Play Storeでダウンロード</span>
             </a>
           </div>
 
-          <!-- QRコード -->
           <div class="qr-code-section">
-            <p class="qr-text" data-i18n="qrText">またはQRコードをスキャン</p>
-            <img src="qr_code.png" alt="Kasane アプリQRコード" class="qr-code">
+            <p class="qr-text" data-i18n="qrText">OR SCAN QR</p>
+            <img src="image/qr_code.png" alt="kasane app QR code" class="qr-code">
           </div>
-
         </div>
       </div>
     </section>
@@ -322,52 +445,67 @@
     <!-- Features -->
     <section class="features">
       <div class="container">
-        <h2 data-i18n="featuresHeading">日々の小さな努力を、可視化する</h2>
+        <div class="section-head">
+          <div class="ornament">
+            <span class="diamond">◆</span>
+            <span class="eyebrow">FEATURES</span>
+            <span class="diamond">◆</span>
+          </div>
+          <h2 data-i18n="featuresHeading">練習を、確かな上達に変える</h2>
+          <span class="script" data-i18n="featuresScript">From minutes to mastery.</span>
+        </div>
 
         <div class="feature-grid">
           <div class="feature-item">
-            <div class="feature-icon icon-teal">
-              <span class="material-symbols-outlined">edit_note</span>
+            <div class="feature-icon">
+              <span class="material-symbols-outlined">music_note</span>
             </div>
-            <h3 data-i18n="feature1Title">日々のタスクを記録</h3>
-            <p data-i18n="feature1Desc">創造的な趣味やマインドフルな習慣など、日々の小さなタスクの時間を簡単に追跡します。</p>
+            <h3 data-i18n="feature1Title">曲ごとに練習を記録</h3>
+            <p data-i18n="feature1Desc">Czerny、Sonata、Inventionなど、練習している曲を1タップで時間計測。曲・スケール・基礎練を分けて残せます。</p>
           </div>
 
           <div class="feature-item">
-            <div class="feature-icon icon-coral">
+            <div class="feature-icon">
               <span class="material-symbols-outlined">bar_chart</span>
             </div>
-            <h3 data-i18n="feature2Title">進捗を美しく可視化</h3>
-            <p data-i18n="feature2Desc">努力が積み重なる様子を、日・週・月のシンプルなグラフで確認できます。</p>
+            <h3 data-i18n="feature2Title">練習量を美しく可視化</h3>
+            <p data-i18n="feature2Desc">日・週・月・累計で、どの曲にどれだけ時間をかけたかが一目で分かります。グラフが続ける力に。</p>
           </div>
 
           <div class="feature-item">
-            <div class="feature-icon icon-yellow">
+            <div class="feature-icon">
               <span class="material-symbols-outlined">trending_up</span>
             </div>
-            <h3 data-i18n="feature3Title">長期的な成長を実感</h3>
-            <p data-i18n="feature3Desc">小さな時間の積み上げが、やがて大きな変化へ。継続のモチベーションを支えます。</p>
+            <h3 data-i18n="feature3Title">10分の積み重ねが、上達に</h3>
+            <p data-i18n="feature3Desc">短い時間の積み上げが目に見えるから、毎日の練習が苦じゃなくなる。継続のモチベーションを支えます。</p>
           </div>
 
           <div class="feature-item">
-            <div class="feature-icon icon-blue">
-              <span class="material-symbols-outlined">self_improvement</span>
+            <div class="feature-icon">
+              <span class="material-symbols-outlined">graphic_eq</span>
             </div>
-            <h3 data-i18n="feature4Title">マインドフルな習慣</h3>
-            <p data-i18n="feature4Desc">音楽・読書・散歩など、心を整えるルーチンに最適。雑念を減らし、集中を保てます。</p>
+            <h3 data-i18n="feature4Title">練習に集中できるシンプル設計</h3>
+            <p data-i18n="feature4Desc">余計な通知やSNS要素なし。ストップウォッチと記録だけ、純粋に音と向き合えます。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery（横一列スクロール） -->
+    <!-- Gallery -->
     <section class="gallery">
       <div class="container">
-        <h2 data-i18n="galleryHeading">あなたの時間が、積み重なっていく</h2>
+        <div class="section-head">
+          <div class="ornament">
+            <span class="diamond">◆</span>
+            <span class="eyebrow">GALLERY</span>
+            <span class="diamond">◆</span>
+          </div>
+          <h2 data-i18n="galleryHeading">今日の練習が、明日の演奏になる。</h2>
+        </div>
         <div class="gallery-grid">
-          <img src="screenshot-1.png" alt="kasane app screenshot 1" class="screenshot">
-          <img src="screenshot-2.png" alt="kasane app screenshot 2" class="screenshot">
-          <img src="screenshot-3.png" alt="kasane app screenshot 3" class="screenshot">
+          <img src="image/gallery/tasklist.png" alt="Task list" class="screenshot">
+          <img src="image/gallery/timer.png" alt="Practice timer with cumulative total" class="screenshot">
+          <img src="image/gallery/summary.png" alt="Today's practice summary" class="screenshot">
         </div>
       </div>
     </section>
@@ -378,7 +516,7 @@
       <a href="https://discord.com/users/1364036443697188894" data-i18n="contact">お問い合わせ</a>
       <a href="privacy-policy.html" data-i18n="privacyPolicy">プライバシーポリシー</a>
       <a href="term-condition.html" data-i18n="termsConditions">利用規約</a>
-      <div class="copyright" data-i18n="copyright">© 2025 Kasane by 株式会社アイシステムズ</div>
+      <div class="copyright" data-i18n="copyright">© 2025 kasane by 株式会社アイシステムズ</div>
     </div>
   </footer>
 </body>
