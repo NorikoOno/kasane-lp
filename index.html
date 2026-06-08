@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>kasane - 楽器練習トラッカー</title>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y10Q8HT82B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y10Q8HT82B');
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png">
@@ -519,5 +527,45 @@
       <div class="copyright" data-i18n="copyright">© 2025 kasane by 株式会社アイシステムズ</div>
     </div>
   </footer>
+
+  <!-- Channel tracking: capture UTM, track store clicks, pass Android install referrer -->
+  <script>
+  (function () {
+    var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var params = new URLSearchParams(window.location.search);
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('kasane_utm') || '{}'); } catch (e) {}
+    UTM_KEYS.forEach(function (k) { if (params.get(k)) { stored[k] = params.get(k); } });
+    try { sessionStorage.setItem('kasane_utm', JSON.stringify(stored)); } catch (e) {}
+
+    function utm(k) { return stored[k] || ''; }
+
+    // Append Google Play install referrer so installs are attributed to the channel
+    var androidLink = document.querySelector('a.store-button.google');
+    if (androidLink) {
+      var ref = UTM_KEYS.filter(function (k) { return stored[k]; })
+        .map(function (k) { return k + '=' + stored[k]; }).join('&');
+      if (ref) {
+        var base = androidLink.getAttribute('href').split('&referrer=')[0];
+        androidLink.setAttribute('href', base + '&referrer=' + encodeURIComponent(ref));
+      }
+    }
+
+    // Send a GA4 event when a store button is tapped
+    function trackStoreClick(store) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'store_click', {
+          store: store,
+          channel_source: utm('utm_source') || '(direct)',
+          channel_medium: utm('utm_medium') || '(none)',
+          channel_campaign: utm('utm_campaign') || '(none)'
+        });
+      }
+    }
+    var iosLink = document.querySelector('a.store-button.ios');
+    if (iosLink) { iosLink.addEventListener('click', function () { trackStoreClick('app_store'); }); }
+    if (androidLink) { androidLink.addEventListener('click', function () { trackStoreClick('google_play'); }); }
+  })();
+  </script>
 </body>
 </html>
