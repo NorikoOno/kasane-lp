@@ -282,6 +282,74 @@
       font-variation-settings:'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 48;
     }
 
+
+    /* Scale practice (new feature) */
+    .scale {
+      padding: 110px 0;
+      background: var(--cream);
+    }
+    .badge-new {
+      display: inline-block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 12px; letter-spacing: 0.3em;
+      color: var(--card); background: var(--gold);
+      padding: 4px 12px 4px 16px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .scale-lead {
+      max-width: 640px; margin: 24px auto 0;
+      color: var(--muted); font-size: 15.5px; line-height: 2;
+      text-align: center;
+    }
+    .scale-points {
+      list-style: none; padding: 0; margin: 48px auto 0;
+      max-width: 760px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px;
+    }
+    @media (max-width: 640px){ .scale-points { grid-template-columns: 1fr; } }
+    .scale-points li {
+      display: flex; gap: 14px; align-items: flex-start;
+      font-size: 14.5px; line-height: 1.9; color: var(--text);
+    }
+    .scale-points .material-symbols-outlined {
+      flex: 0 0 auto; color: var(--emerald); font-size: 22px; margin-top: 3px;
+    }
+
+    /* Premium */
+    .premium {
+      padding: 110px 0;
+      background: var(--cream-soft);
+      border-top: 1px solid var(--line);
+    }
+    .plan-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;
+      max-width: 860px; margin: 0 auto;
+    }
+    @media (max-width: 640px){ .plan-grid { grid-template-columns: 1fr; } }
+    .plan {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .plan.is-premium { border: 1.5px solid var(--gold); box-shadow: var(--shadow-md); }
+    .plan h3 {
+      font-family: "Noto Serif JP", "Cormorant Garamond", serif;
+      font-size: 20px; font-weight: 600; margin: 0;
+      color: var(--emerald);
+    }
+    .plan .price { margin: 8px 0 22px; color: var(--muted); font-size: 14px; }
+    .plan ul { list-style: none; padding: 0; margin: 0; }
+    .plan li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 14.5px; line-height: 1.85; color: var(--text);
+      padding: 6px 0; border-top: 1px dashed var(--line);
+    }
+    .plan li:first-child { border-top: none; }
+    .plan li .material-symbols-outlined { font-size: 20px; color: var(--gold); margin-top: 3px; flex: 0 0 auto; }
+    .plan-note { text-align: center; margin-top: 28px; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+
     /* Gallery */
     .gallery {
       padding: 110px 0;
@@ -349,6 +417,29 @@
         feature4Desc: "余計な通知やSNS要素なし。ストップウォッチと記録だけ、純粋に音と向き合えます。",
         galleryHeading: "今日の練習が、明日の演奏になる。",
         galleryScript: "Practice today, perform tomorrow.",
+        scaleHeading: "五度圏で、24調のスケール練習",
+        scaleScript: "One key a day, all around the circle.",
+        scaleLead: "五度圏から調を選んで、1調ずつ集中して練習。練習した調が五度圏に点灯していくので、1日1調でも達成感があります。",
+        scalePoint1: "長調12・短調12の全24調に対応。外周が長調、内周が平行短調",
+        scalePoint2: "1調ごとのタイマーで計測。保存すると五度圏の調が点灯",
+        scalePoint3: "カデンツ（I–IV–V–I）の楽譜を全調で確認",
+        scalePoint4: "クリア数・今日の練習時間・連続日数がひと目で分かる",
+        premiumHeading: "無料でも、有料版でも。",
+        premiumScript: "Free to start. Premium to go further.",
+        planFreeTitle: "無料版",
+        planFreePrice: "0円",
+        planFree1: "曲ごとの練習記録・タイマー",
+        planFree2: "日・週・月・累計のグラフ",
+        planFree3: "スケール練習（五度圏・タイマー・カデンツ楽譜・連続日数）",
+        planFree4: "練習記録のSNSシェア",
+        planPremiumTitle: "有料版",
+        planPremiumPrice: "月額300円",
+        planPremium1: "広告を非表示",
+        planPremium2: "全24調のスケール楽譜を表示",
+        planPremium3: "練習設定を変更（調名の表記・目標時間・練習する調）",
+        planPremium4: "スケール練習の時間をタスクに加算",
+        planPremium5: "五度圏の進捗をSNSにシェア",
+        planNote: "有料版は自動更新の月額サブスクリプションです。いつでもストアのアカウント設定から解約できます。",
         contact: "お問い合わせ",
         privacyPolicy: "プライバシーポリシー",
         termsConditions: "利用規約",
@@ -374,6 +465,29 @@
         feature4Desc: "No notifications. No social distractions. Just timing and tracking — pure focus on the music.",
         galleryHeading: "Practice today, perform tomorrow.",
         galleryScript: "Practice today, perform tomorrow.",
+        scaleHeading: "Scale practice on the circle of fifths",
+        scaleScript: "One key a day, all around the circle.",
+        scaleLead: "Pick a key from the circle of fifths and focus on one key at a time. Each key you practice lights up on the circle — even one key a day feels like progress.",
+        scalePoint1: "All 24 keys: 12 major on the outer ring, 12 relative minor on the inner ring",
+        scalePoint2: "Time each key; save to light it up on the circle",
+        scalePoint3: "Cadence (I–IV–V–I) scores for every key",
+        scalePoint4: "Keys cleared, today's practice time and your streak at a glance",
+        premiumHeading: "Free to start. Premium to go further.",
+        premiumScript: "Choose what fits your practice.",
+        planFreeTitle: "Free",
+        planFreePrice: "Free",
+        planFree1: "Practice tracking and timer for every piece",
+        planFree2: "Daily, weekly, monthly and lifetime charts",
+        planFree3: "Scale practice (circle of fifths, timer, cadence scores, streaks)",
+        planFree4: "Share your practice log on social media",
+        planPremiumTitle: "Premium",
+        planPremiumPrice: "Monthly subscription",
+        planPremium1: "No ads",
+        planPremium2: "Scale scores for all 24 keys",
+        planPremium3: "Customize practice settings (key names, target time, keys to practice)",
+        planPremium4: "Add scale practice time to your tasks",
+        planPremium5: "Share your circle-of-fifths progress on social media",
+        planNote: "Premium is an auto-renewing monthly subscription. Cancel anytime from your store account settings.",
         contact: "Contact",
         privacyPolicy: "Privacy Policy",
         termsConditions: "Terms & Conditions",
@@ -496,6 +610,68 @@
             <p data-i18n="feature4Desc">余計な通知やSNS要素なし。ストップウォッチと記録だけ、純粋に音と向き合えます。</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Scale practice -->
+    <section class="scale">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge-new">NEW</span>
+          <div class="ornament">
+            <span class="diamond">◆</span>
+            <span class="eyebrow">SCALE PRACTICE</span>
+            <span class="diamond">◆</span>
+          </div>
+          <h2 data-i18n="scaleHeading">五度圏で、24調のスケール練習</h2>
+          <span class="script" data-i18n="scaleScript">One key a day, all around the circle.</span>
+          <p class="scale-lead" data-i18n="scaleLead">五度圏から調を選んで、1調ずつ集中して練習。練習した調が五度圏に点灯していくので、1日1調でも達成感があります。</p>
+        </div>
+        <ul class="scale-points">
+            <li><span class="material-symbols-outlined">donut_large</span><span data-i18n="scalePoint1">長調12・短調12の全24調に対応。外周が長調、内周が平行短調</span></li>
+            <li><span class="material-symbols-outlined">timer</span><span data-i18n="scalePoint2">1調ごとのタイマーで計測。保存すると五度圏の調が点灯</span></li>
+            <li><span class="material-symbols-outlined">library_music</span><span data-i18n="scalePoint3">カデンツ（I–IV–V–I）の楽譜を全調で確認</span></li>
+            <li><span class="material-symbols-outlined">local_fire_department</span><span data-i18n="scalePoint4">クリア数・今日の練習時間・連続日数がひと目で分かる</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Premium -->
+    <section class="premium">
+      <div class="container">
+        <div class="section-head">
+          <div class="ornament">
+            <span class="diamond">◆</span>
+            <span class="eyebrow">PREMIUM</span>
+            <span class="diamond">◆</span>
+          </div>
+          <h2 data-i18n="premiumHeading">無料でも、有料版でも。</h2>
+          <span class="script" data-i18n="premiumScript">Free to start. Premium to go further.</span>
+        </div>
+        <div class="plan-grid">
+          <div class="plan">
+            <h3 data-i18n="planFreeTitle">無料版</h3>
+            <p class="price" data-i18n="planFreePrice">0円</p>
+            <ul>
+            <li><span class="material-symbols-outlined">check</span><span data-i18n="planFree1">曲ごとの練習記録・タイマー</span></li>
+            <li><span class="material-symbols-outlined">check</span><span data-i18n="planFree2">日・週・月・累計のグラフ</span></li>
+            <li><span class="material-symbols-outlined">check</span><span data-i18n="planFree3">スケール練習（五度圏・タイマー・カデンツ楽譜・連続日数）</span></li>
+            <li><span class="material-symbols-outlined">check</span><span data-i18n="planFree4">練習記録のSNSシェア</span></li>
+            </ul>
+          </div>
+          <div class="plan is-premium">
+            <h3 data-i18n="planPremiumTitle">有料版</h3>
+            <p class="price" data-i18n="planPremiumPrice">月額300円</p>
+            <ul>
+            <li><span class="material-symbols-outlined">block</span><span data-i18n="planPremium1">広告を非表示</span></li>
+            <li><span class="material-symbols-outlined">music_note</span><span data-i18n="planPremium2">全24調のスケール楽譜を表示</span></li>
+            <li><span class="material-symbols-outlined">tune</span><span data-i18n="planPremium3">練習設定を変更（調名の表記・目標時間・練習する調）</span></li>
+            <li><span class="material-symbols-outlined">add_task</span><span data-i18n="planPremium4">スケール練習の時間をタスクに加算</span></li>
+            <li><span class="material-symbols-outlined">share</span><span data-i18n="planPremium5">五度圏の進捗をSNSにシェア</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="plan-note" data-i18n="planNote">有料版は自動更新の月額サブスクリプションです。いつでもストアのアカウント設定から解約できます。</p>
       </div>
     </section>
 
